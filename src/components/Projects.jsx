@@ -148,26 +148,39 @@ const ProjectRow = ({ project, i, isEven }) => {
         </m.div>
 
         {/* STATIC MOUSE DETECTOR OVERLAY (prevents 3D tilt jitter feedback loop) */}
-        <a
-          ref={imageRef}
-          href={project.link || project.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          title={`Open ${project.title}`}
-          style={{
+        {(() => {
+          const href = project.link || project.repo;
+          const overlayStyle = {
             position: 'absolute',
             top: 0,
             left: 0,
             width: '100%',
             height: '100%',
             zIndex: 10,
-            cursor: 'pointer',
+            cursor: href ? 'pointer' : 'default',
             display: 'block',
             borderRadius: '16px'
-          }}
-        />
+          };
+          return href ? (
+            <a
+              ref={imageRef}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              title={`Open ${project.title}`}
+              style={overlayStyle}
+            />
+          ) : (
+            <div
+              ref={imageRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              style={overlayStyle}
+            />
+          );
+        })()}
       </m.div>
 
       {/* Details Description Column (50% width on desktop) */}
@@ -179,7 +192,7 @@ const ProjectRow = ({ project, i, isEven }) => {
         style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
       >
         <m.div variants={textItemVars}>
-          <span style={{ fontSize: '0.8rem', color: '#94a3b8', letterSpacing: '0.15em', fontWeight: 600 }}>PROJECT 0{i + 1}</span>
+          <span style={{ fontSize: '0.8rem', color: '#94a3b8', letterSpacing: '0.15em', fontWeight: 600 }}>PROJECT {String(i + 1).padStart(2, '0')}</span>
           <h3 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.4rem)', fontWeight: 700, marginTop: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{project.title}</h3>
         </m.div>
         
@@ -195,12 +208,15 @@ const ProjectRow = ({ project, i, isEven }) => {
         </m.div>
 
         {/* Links */}
+        {(project.repo || project.link) && (
         <m.div variants={textItemVars} className="project-links" style={{ display: 'flex', gap: '1.8rem', marginTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '1rem' }}>
-          <Magnetic>
-            <a href={project.repo} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, fontSize: '0.82rem', display: 'inline-block', padding: '6px 0', color: 'var(--text-secondary)' }}>
-              GitHub Repo ↗
-            </a>
-          </Magnetic>
+          {project.repo && (
+            <Magnetic>
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, fontSize: '0.82rem', display: 'inline-block', padding: '6px 0', color: 'var(--text-secondary)' }}>
+                GitHub Repo ↗
+              </a>
+            </Magnetic>
+          )}
           {project.link && (
             <Magnetic>
               <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, fontSize: '0.82rem', display: 'inline-block', padding: '6px 0', color: '#ffffff' }}>
@@ -209,6 +225,7 @@ const ProjectRow = ({ project, i, isEven }) => {
             </Magnetic>
           )}
         </m.div>
+        )}
       </m.div>
     </div>
   );

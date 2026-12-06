@@ -2,6 +2,8 @@ import velocityImg from '../assets/velocity.webp';
 import weatherImg from '../assets/weather.webp';
 import resumeImg from '../assets/resume-builder.webp';
 import radarImg from '../assets/career-radar.webp';
+import latrImg from '../assets/latr.webp';
+import homeImg from '../assets/home.webp';
 
 export const PROFILE = {
   hero: {
@@ -91,15 +93,15 @@ export const PROFILE = {
   projects: [
     {
       title: "Career Radar",
-      description: "Real-time job search and aggregation streaming dashboard scanning listings from top tech firms using Server-Sent Events (SSE).",
+      description: "A live job-search dashboard that streams listings from company career sites and remote job boards as they arrive. Filter by role, location and date, and save jobs in the browser.",
       link: "https://career-radar-smoky.vercel.app/",
       repo: "https://github.com/someshdayama/career-radar",
-      techStack: ["Next.js", "React", "Server-Sent Events", "Puppeteer", "TailwindCSS"],
+      techStack: ["Next.js", "TypeScript", "Server-Sent Events", "Puppeteer", "Tailwind CSS"],
       image: radarImg
     },
     {
       title: "Velocity",
-      description: "Browser-based internet speed test measuring download, upload, ping, jitter and loaded latency in a Web Worker. Installable PWA with no tracking.",
+      description: "A one-screen, one-button internet speed test that runs in the browser. It measures download, upload, ping, jitter and loaded ping. Installable PWA; no account, no ads, no tracking.",
       link: "https://velocity-speedtest.netlify.app/",
       repo: "https://github.com/someshdayama/speedtest",
       techStack: ["React", "Vite", "Web Workers", "PWA"],
@@ -107,19 +109,31 @@ export const PROFILE = {
     },
     {
       title: "Promptly",
-      description: "AI resume maker: paste notes, an old resume or a LinkedIn PDF and get an editable, ATS-friendly resume with a real-PDF preview and download.",
+      description: "Turn notes, an old resume or a LinkedIn PDF into a clean, ATS-friendly resume you can edit line by line and download as a real PDF. Nothing is stored on a server.",
       link: "https://resumebuilder-promptly.vercel.app/",
       repo: "https://github.com/someshdayama/promptly",
-      techStack: ["Next.js", "TypeScript", "Gemini API", "react-pdf"],
+      techStack: ["Next.js", "TypeScript", "Gemini", "react-pdf"],
       image: resumeImg
     },
     {
       title: "Ambient Weather",
-      description: "Dark, installable weather PWA with a 7-day forecast, air quality, a rain-in-20-minutes nowcast and a live rain-radar map. No API keys, no backend.",
+      description: "A dark, installable weather app with live conditions, a 24-hour chart, a 7-day forecast, air quality, a rain nowcast and a live rain-radar map. No API keys, no backend.",
       link: "https://ambientweather.netlify.app/",
       repo: "https://github.com/someshdayama/ambient-weather",
       techStack: ["React", "Vite", "Open-Meteo", "Leaflet", "PWA"],
       image: weatherImg
+    },
+    {
+      title: "Latr",
+      description: "Timer-locked letters for iPhone. Write a message, choose friends or Future me, and set when — and optionally where — it may open. Recipients see a live countdown in the app and on a home-screen widget.",
+      techStack: ["SwiftUI", "WidgetKit", "Firebase", "iOS"],
+      image: latrImg
+    },
+    {
+      title: "Home",
+      description: "A clean, ad-free Android TV home screen. Your photos fill the screen; a banner row along the bottom holds the apps you actually use. No ads, no recommendations.",
+      techStack: ["Java", "Android Views", "Android TV"],
+      image: homeImg
     }
   ],
   contact: {
