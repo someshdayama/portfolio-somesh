@@ -1,16 +1,25 @@
-# React + Vite
+# Somesh Dayama — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Somesh Dayama, Software Engineer and Release Train Engineer at NCR Atleos (cloud, DevOps, Kubernetes on GCP, CI/CD, and AI agents for SDLC and Jira automation).
 
-Currently, two official plugins are available:
+**Live:** <https://portfolio-someshdayama.netlify.app/>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Projects featured
 
-## React Compiler
+- [Promptly](https://resumebuilder-promptly.vercel.app/): AI resume maker ([repo](https://github.com/someshdayama/promptly))
+- [Velocity](https://velocity-speedtest.netlify.app/): browser speed test ([repo](https://github.com/someshdayama/speedtest))
+- [Ambient Weather](https://ambientweather.netlify.app/): weather PWA ([repo](https://github.com/someshdayama/ambient-weather))
+- [Career Radar](https://career-radar-smoky.vercel.app/): live job search dashboard ([repo](https://github.com/someshdayama/career-radar))
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+React 19, Vite, Framer Motion, Lenis (smooth scroll). Content lives in one file, `src/data/profile.js`, so copy and project cards can be edited without touching components.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+```bash
+npm ci
+npm run dev      # http://localhost:5173
+npm run lint
+npm run build
+```
