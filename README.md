@@ -12,6 +12,8 @@
 - [Velocity](https://velocity-speedtest.netlify.app/): browser speed test ([repo](https://github.com/someshdayama/speedtest))
 - [Ambient Weather](https://ambientweather.netlify.app/): weather PWA ([repo](https://github.com/someshdayama/ambient-weather))
 - [Career Radar](https://career-radar-smoky.vercel.app/): live job search dashboard ([repo](https://github.com/someshdayama/career-radar))
+- Latr: timer-locked letters for iPhone (SwiftUI + Firebase; no public listing yet)
+- Home: ad-free Android TV launcher
 
 ## Tech stack
 
