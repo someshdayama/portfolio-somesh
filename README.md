@@ -1,16 +1,43 @@
-# React + Vite
+# Somesh Dayama — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![CI](https://github.com/someshdayama/portfolio-somesh/actions/workflows/ci.yml/badge.svg)](https://github.com/someshdayama/portfolio-somesh/actions/workflows/ci.yml)
 
-Currently, two official plugins are available:
+**Personal site of Somesh Dayama, Software Engineer and Release Train Engineer at NCR Atleos — cloud, DevOps, Kubernetes, CI/CD, and AI agents for SDLC and Jira automation.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live:** <https://portfolio-someshdayama.netlify.app/>
 
-## React Compiler
+## Projects featured
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [Promptly](https://resumebuilder-promptly.vercel.app/): AI resume maker ([repo](https://github.com/someshdayama/promptly))
+- [Velocity](https://velocity-speedtest.netlify.app/): browser speed test ([repo](https://github.com/someshdayama/speedtest))
+- [Ambient Weather](https://ambientweather.netlify.app/): weather PWA ([repo](https://github.com/someshdayama/ambient-weather))
+- [Career Radar](https://career-radar-smoky.vercel.app/): live job search dashboard ([repo](https://github.com/someshdayama/career-radar))
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, Vite 8, Framer Motion (`LazyMotion` + `domAnimation`), Lenis (smooth scroll). A black, single-page layout: hero, about (experience, education, skills), projects and contact.
+
+Content lives in one file, `src/data/profile.js`, so copy and project cards can be edited without touching components.
+
+## Architecture
+
+```
+src/
+├── App.jsx              shell: Lenis, motion provider, section layout
+├── data/profile.js      all copy, experience, projects and links
+├── components/          Navbar, Hero, About, Projects, Contact
+└── components/ui/       StarryBackground, ScrollProgress, Magnetic, MaskedText
+```
+
+## Run locally
+
+Requires Node 20+. There is no unit-test suite; CI runs lint and build.
+
+```bash
+npm ci
+npm run dev       # http://localhost:5173
+npm run lint
+npm run build
+```
+
+Hosted on Netlify.

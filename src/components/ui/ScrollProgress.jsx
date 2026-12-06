@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { m, useScroll, useSpring, useTransform } from 'framer-motion';
 
 const ScrollProgress = () => {
   const containerRef = useRef(null);
@@ -22,7 +22,7 @@ const ScrollProgress = () => {
   };
 
   return (
-    <motion.div 
+    <m.div 
       ref={containerRef}
       onClick={handleScrollTo}
       whileHover="hover"
@@ -53,7 +53,7 @@ const ScrollProgress = () => {
       }} />
 
       {/* The main progress bar */}
-      <motion.div 
+      <m.div 
         variants={{
           hover: { width: '4px' }
         }}
@@ -70,7 +70,7 @@ const ScrollProgress = () => {
       />
 
       {/* A glowing dot trailing at the tip of progress */}
-      <motion.div 
+      <m.div 
         variants={{
           hover: { scale: 1.3 }
         }}
@@ -89,7 +89,7 @@ const ScrollProgress = () => {
           transition: { duration: 0.2 }
         }} 
       />
-    </motion.div>
+    </m.div>
   );
 };
 

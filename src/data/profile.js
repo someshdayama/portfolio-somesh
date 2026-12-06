@@ -8,7 +8,7 @@ export const PROFILE = {
     summary: "Your neighbourhood Software Engineer and Release Train Engineer for development, delivery and management."
   },
   about: {
-    summary: "With nearly 4 years in cloud infrastructure, CI/CD automation, and site reliability, I focus on optimizing architectures on GCP, Azure, and AWS to reduce costs and keep deployments fast. At NCR Atleos, I own the AMPS product as Release Train Engineer (RTE) for 5 teams (21 team members), representing it at the management level, aligning release cycles, and mitigating risks. I am a Certified Scrum Master, and I build AI agents that automate SDLC tasks and Jira workflows.",
+    summary: "With nearly 4 years in cloud infrastructure, DevOps and CI/CD automation, I design and run Kubernetes platforms on GCP, Azure, and AWS, with a focus on lower cloud cost and fast, repeatable deployments. At NCR Atleos, I own the AMPS product as Release Train Engineer (RTE) for 5 teams (21 team members), representing it at the management level, aligning release cycles, and mitigating risks. I am a Certified Scrum Master, and I build AI agents that automate SDLC tasks and Jira workflows.",
     experience: [
       {
         company: "NCR Atleos Corporation",
@@ -64,11 +64,11 @@ export const PROFILE = {
       },
       {
         category: "Infrastructure & Containerization",
-        items: ["Terraform", "Ansible", "Docker", "Kubernetes (AKS)", "Helm"]
+        items: ["Terraform", "Ansible", "Docker", "Kubernetes (GKE, AKS)", "Helm"]
       },
       {
         category: "CI/CD & Automation",
-        items: ["Jenkins", "GitHub Actions", "Azure DevOps", "Maven"]
+        items: ["Jenkins", "GitHub Actions", "Argo CD", "Azure DevOps", "Maven"]
       },
       {
         category: "Scripting & Languages",
@@ -94,31 +94,31 @@ export const PROFILE = {
       description: "Real-time job search and aggregation streaming dashboard scanning listings from top tech firms using Server-Sent Events (SSE).",
       link: "https://career-radar-smoky.vercel.app/",
       repo: "https://github.com/someshdayama/career-radar",
-      techStack: ["Next.js", "React", "Server-Sent Events", "TailwindCSS"],
+      techStack: ["Next.js", "React", "Server-Sent Events", "Puppeteer", "TailwindCSS"],
       image: radarImg
     },
     {
       title: "Velocity",
-      description: "Network Speed Testing Application designed to measure download, upload, and latency with high precision.",
+      description: "Browser-based internet speed test measuring download, upload, ping, jitter and loaded latency in a Web Worker. Installable PWA with no tracking.",
       link: "https://velocity-speedtest.netlify.app/",
       repo: "https://github.com/someshdayama/speedtest",
-      techStack: ["React", "Vite", "JavaScript", "CSS"],
+      techStack: ["React", "Vite", "Web Workers", "PWA"],
       image: velocityImg
     },
     {
       title: "Promptly",
-      description: "AI Resume Generator that crafts tailored professional resumes using advanced language models.",
+      description: "AI resume maker: paste notes, an old resume or a LinkedIn PDF and get an editable, ATS-friendly resume with a real-PDF preview and download.",
       link: "https://resumebuilder-promptly.vercel.app/",
       repo: "https://github.com/someshdayama/promptly",
-      techStack: ["Next.js", "TailwindCSS", "OpenAI API"],
+      techStack: ["Next.js", "TypeScript", "Gemini API", "react-pdf"],
       image: resumeImg
     },
     {
       title: "Ambient Weather",
-      description: "Real-time atmospheric data app providing beautifully designed weather forecasts and environmental conditions.",
+      description: "Dark, installable weather PWA with a 7-day forecast, air quality, a rain-in-20-minutes nowcast and a live rain-radar map. No API keys, no backend.",
       link: "https://ambientweather.netlify.app/",
       repo: "https://github.com/someshdayama/ambient-weather",
-      techStack: ["React", "Vite", "OpenWeather API"],
+      techStack: ["React", "Vite", "Open-Meteo", "Leaflet", "PWA"],
       image: weatherImg
     }
   ],

@@ -242,9 +242,6 @@ html.nav-open body {
     align-items: center;
     justify-content: center;
   }
-  .availability-text {
-    display: none;
-  }
 
   /* Solid bar so section titles don't blend into the logo while scrolling. */
   .navbar-container {

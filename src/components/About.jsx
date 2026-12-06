@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import MaskedText from './ui/MaskedText';
 import { PROFILE } from '../data/profile';
 
@@ -37,7 +37,7 @@ const About = () => {
           <MaskedText>Profile</MaskedText>
         </h2>
 
-        <motion.p 
+        <m.p 
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
@@ -46,10 +46,10 @@ const About = () => {
           style={{ fontSize: 'clamp(1.15rem, 1.8vw, 1.55rem)', lineHeight: 1.6, color: 'var(--text-primary)', marginBottom: '4rem', maxWidth: '100%' }}
         >
           {about.summary}
-        </motion.p>
+        </m.p>
 
         {/* Experience Section */}
-        <motion.h3 
+        <m.h3 
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
@@ -57,11 +57,11 @@ const About = () => {
           style={{ fontSize: '1.4rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2rem', borderBottom: '1px solid rgba(255, 255, 255, 0.15)', paddingBottom: '0.8rem' }}
         >
           Experience
-        </motion.h3>
+        </m.h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginBottom: '4rem' }}>
           {about.experience.map((exp, i) => (
-            <motion.div 
+            <m.div 
               key={i} 
               initial="hidden"
               whileInView="show"
@@ -88,12 +88,12 @@ const About = () => {
                   <li key={idx}>{resp}</li>
                 ))}
               </ul>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Education Section */}
-        <motion.h3 
+        <m.h3 
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
@@ -101,11 +101,11 @@ const About = () => {
           style={{ fontSize: '1.4rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2rem', borderBottom: '1px solid rgba(255, 255, 255, 0.15)', paddingBottom: '0.8rem' }}
         >
           Education
-        </motion.h3>
+        </m.h3>
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '4rem' }}>
           {about.education.map((edu, i) => (
-            <motion.div 
+            <m.div 
               key={i} 
               initial="hidden"
               whileInView="show"
@@ -120,14 +120,14 @@ const About = () => {
             >
               <h4 style={{ fontSize: '1.1rem', fontWeight: 600 }}>{edu.degree}</h4>
               <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.3rem' }}>{edu.institution}</div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Certifications Section */}
         {about.certifications?.length > 0 && (
           <>
-            <motion.h3
+            <m.h3
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, margin: "-60px" }}
@@ -135,11 +135,11 @@ const About = () => {
               style={{ fontSize: '1.4rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2rem', borderBottom: '1px solid rgba(255, 255, 255, 0.15)', paddingBottom: '0.8rem' }}
             >
               Certifications
-            </motion.h3>
+            </m.h3>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginBottom: '4rem' }}>
               {about.certifications.map((cert, i) => (
-                <motion.div
+                <m.div
                   key={i}
                   initial="hidden"
                   whileInView="show"
@@ -156,14 +156,14 @@ const About = () => {
                   {cert.detail && (
                     <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '0.3rem' }}>{cert.detail}</div>
                   )}
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </>
         )}
 
         {/* Skills/Tools Section */}
-        <motion.h3 
+        <m.h3 
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-60px" }}
@@ -171,11 +171,11 @@ const About = () => {
           style={{ fontSize: '1.4rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2rem', borderBottom: '1px solid rgba(255, 255, 255, 0.15)', paddingBottom: '0.8rem' }}
         >
           Expertise & Tools
-        </motion.h3>
+        </m.h3>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           {about.skills.map((skillGroup, i) => (
-            <motion.div 
+            <m.div 
               key={i} 
               initial="hidden"
               whileInView="show"
@@ -183,7 +183,7 @@ const About = () => {
               variants={itemVars}
             >
               <h4 style={{ fontSize: '1rem', fontWeight: 600, marginBottom: '0.8rem', color: 'var(--text-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{skillGroup.category}</h4>
-              <motion.div 
+              <m.div 
                 variants={skillsContainerVars}
                 initial="hidden"
                 whileInView="show"
@@ -191,7 +191,7 @@ const About = () => {
                 style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}
               >
                 {skillGroup.items.map(skill => (
-                  <motion.span
+                  <m.span
                     key={skill}
                     variants={skillTagVars}
                     whileHover={{ scale: 1.05, color: '#ffffff', backgroundColor: 'rgba(255, 255, 255, 0.12)', borderColor: 'rgba(255, 255, 255, 0.4)', boxShadow: '0 0 15px rgba(255,255,255,0.15)' }}
@@ -209,10 +209,10 @@ const About = () => {
                     }}
                   >
                     {skill}
-                  </motion.span>
+                  </m.span>
                 ))}
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           ))}
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import MaskedText from './ui/MaskedText';
 import { PROFILE } from '../data/profile';
 
@@ -37,13 +37,13 @@ const Hero = () => {
 
   return (
     <section ref={containerRef} id="hero">
-      <motion.div className="hero-copy" style={{ y, opacity }}>
+      <m.div className="hero-copy" style={{ y, opacity }}>
         <h1 className="text-huge">
           <MaskedText delay={0.0} useAnimate>Somesh</MaskedText><br />
           <MaskedText delay={0.15} className="font-serif" useAnimate>Dayama</MaskedText>
         </h1>
 
-        <motion.p
+        <m.p
           variants={containerVars}
           initial="hidden"
           animate="visible"
@@ -57,21 +57,21 @@ const Hero = () => {
           }}
         >
           {words.map((word, i) => (
-            <motion.span
+            <m.span
               key={i}
               variants={wordVars}
               style={{ display: 'inline-block', marginRight: i === words.length - 1 ? 0 : '0.28em' }}
             >
               {word}
-            </motion.span>
+            </m.span>
           ))}
-        </motion.p>
+        </m.p>
 
-      </motion.div>
+      </m.div>
 
       <div className="hero-bridge" aria-hidden="true" />
 
-      <motion.div
+      <m.div
         className="hero-scroll"
         style={{ opacity }}
         initial={{ opacity: 0, y: -10 }}
@@ -88,7 +88,7 @@ const Hero = () => {
           justifyContent: 'center', 
           padding: '4px' 
         }}>
-          <motion.div
+          <m.div
             animate={{
               y: [0, 12, 0],
             }}
@@ -105,7 +105,7 @@ const Hero = () => {
             }}
           />
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 };

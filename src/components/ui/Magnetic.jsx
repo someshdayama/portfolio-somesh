@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { m, useMotionValue, useSpring } from 'framer-motion';
 
 const Magnetic = ({ children }) => {
   const ref = useRef(null);
@@ -30,14 +30,14 @@ const Magnetic = ({ children }) => {
   };
 
   return (
-    <motion.div
+    <m.div
       style={{ position: 'relative', x: springX, y: springY }}
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 };
 

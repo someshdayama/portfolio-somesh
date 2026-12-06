@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 /**
  * MaskedText — slides text up from behind a clipping mask.
@@ -27,7 +27,7 @@ const MaskedText = ({ children, style, className, delay = 0, useAnimate = false 
           marginBottom: '-0.18em',
         }}
       >
-        <motion.span
+        <m.span
           // Setting transform in `style` ensures it's hidden on the very first
           // paint, before Framer Motion applies the `initial` state via JS.
           style={{
@@ -41,7 +41,7 @@ const MaskedText = ({ children, style, className, delay = 0, useAnimate = false 
           className={className}
         >
           {children}
-        </motion.span>
+        </m.span>
       </span>
     );
   }
@@ -57,7 +57,7 @@ const MaskedText = ({ children, style, className, delay = 0, useAnimate = false 
         marginBottom: '-0.18em',
       }}
     >
-      <motion.span
+      <m.span
         initial={{ y: '108%', skewY: 5 }}
         whileInView={{ y: 0, skewY: 0 }}
         viewport={{ once: true, margin: '-50px' }}
@@ -66,7 +66,7 @@ const MaskedText = ({ children, style, className, delay = 0, useAnimate = false 
         className={className}
       >
         {children}
-      </motion.span>
+      </m.span>
     </span>
   );
 };

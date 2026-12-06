@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Lenis from 'lenis';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -59,6 +60,7 @@ function App() {
   }, []);
 
   return (
+    <LazyMotion features={domAnimation} strict>
     <div className="app-container">
       <div className="grain-overlay" />
       <StarryBackground />
@@ -91,6 +93,7 @@ function App() {
         </div>
       </footer>
     </div>
+    </LazyMotion>
   );
 }
 

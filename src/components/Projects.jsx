@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import Magnetic from './ui/Magnetic';
 import MaskedText from './ui/MaskedText';
 import { PROFILE } from '../data/profile';
@@ -88,7 +88,7 @@ const ProjectRow = ({ project, i, isEven }) => {
       }}
     >
       {/* 3D Image Card Column (50% width on desktop) */}
-      <motion.div 
+      <m.div 
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -101,7 +101,7 @@ const ProjectRow = ({ project, i, isEven }) => {
         }}
       >
         {/* The Tilting Card */}
-        <motion.div
+        <m.div
           style={{
             rotateX,
             rotateY,
@@ -122,7 +122,7 @@ const ProjectRow = ({ project, i, isEven }) => {
           }}
         >
           {/* Sheen Overlay reflection */}
-          <motion.div
+          <m.div
             style={{
               position: 'absolute',
               top: 0,
@@ -136,7 +136,7 @@ const ProjectRow = ({ project, i, isEven }) => {
             }}
           />
           <div style={{ display: 'block', width: '100%', height: '100%' }}>
-            <motion.img
+            <m.img
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               src={project.image}
@@ -145,7 +145,7 @@ const ProjectRow = ({ project, i, isEven }) => {
               style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.88, display: 'block' }}
             />
           </div>
-        </motion.div>
+        </m.div>
 
         {/* STATIC MOUSE DETECTOR OVERLAY (prevents 3D tilt jitter feedback loop) */}
         <a
@@ -168,34 +168,34 @@ const ProjectRow = ({ project, i, isEven }) => {
             borderRadius: '16px'
           }}
         />
-      </motion.div>
+      </m.div>
 
       {/* Details Description Column (50% width on desktop) */}
-      <motion.div 
+      <m.div 
         variants={textContainerVars}
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
         style={{ flex: '1 1 320px', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
       >
-        <motion.div variants={textItemVars}>
+        <m.div variants={textItemVars}>
           <span style={{ fontSize: '0.8rem', color: '#94a3b8', letterSpacing: '0.15em', fontWeight: 600 }}>PROJECT 0{i + 1}</span>
           <h3 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.4rem)', fontWeight: 700, marginTop: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{project.title}</h3>
-        </motion.div>
+        </m.div>
         
-        <motion.p variants={textItemVars} className="font-serif" style={{ color: 'var(--text-secondary)', fontSize: 'clamp(1.05rem, 1.3vw, 1.25rem)', lineHeight: 1.6 }}>
+        <m.p variants={textItemVars} className="font-serif" style={{ color: 'var(--text-secondary)', fontSize: 'clamp(1.05rem, 1.3vw, 1.25rem)', lineHeight: 1.6 }}>
           {project.description}
-        </motion.p>
+        </m.p>
 
         {/* Tech Stack */}
-        <motion.div variants={textItemVars} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <m.div variants={textItemVars} style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
           {project.techStack.map(tech => (
             <span key={tech} style={{ fontSize: '0.78rem', padding: '0.3rem 0.8rem', backgroundColor: 'rgba(255, 255, 255, 0.05)', borderRadius: '30px', color: 'var(--text-secondary)', border: '1px solid rgba(255, 255, 255, 0.08)' }}>{tech}</span>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Links */}
-        <motion.div variants={textItemVars} className="project-links" style={{ display: 'flex', gap: '1.8rem', marginTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '1rem' }}>
+        <m.div variants={textItemVars} className="project-links" style={{ display: 'flex', gap: '1.8rem', marginTop: '0.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '1rem' }}>
           <Magnetic>
             <a href={project.repo} target="_blank" rel="noopener noreferrer" style={{ textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 600, fontSize: '0.82rem', display: 'inline-block', padding: '6px 0', color: 'var(--text-secondary)' }}>
               GitHub Repo ↗
@@ -208,8 +208,8 @@ const ProjectRow = ({ project, i, isEven }) => {
               </a>
             </Magnetic>
           )}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   );
 };
