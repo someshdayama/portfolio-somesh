@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { m, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import Magnetic from './ui/Magnetic';
 import MaskedText from './ui/MaskedText';
 import { PROFILE } from '../data/profile';
@@ -16,10 +16,20 @@ const Contact = () => {
   const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
   const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(PROFILE.contact.email);
+  const copyTimer = useRef(null);
+  useEffect(() => () => clearTimeout(copyTimer.current), []);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.contact.email);
+    } catch {
+      // Clipboard blocked (insecure context or permission): fall back to the mail app.
+      window.location.href = `mailto:${PROFILE.contact.email}`;
+      return;
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopied(false), 2500);
   };
 
   const containerVars = {
@@ -39,7 +49,7 @@ const Contact = () => {
 
   return (
     <section ref={ref} id="contact" style={{ backgroundColor: 'transparent', overflow: 'hidden', padding: '4rem 4vw' }}>
-      <motion.div 
+      <m.div 
         variants={containerVars}
         initial="hidden"
         whileInView="show"
@@ -56,15 +66,15 @@ const Contact = () => {
           position: 'relative'
         }}
       >
-        <motion.h2 
+        <m.h2 
           variants={itemVars}
           className="text-title font-serif" 
           style={{ marginBottom: '2rem', textTransform: 'none' }}
         >
           <MaskedText>Let's Work Together</MaskedText>
-        </motion.h2>
+        </m.h2>
 
-        <motion.div variants={itemVars}>
+        <m.div variants={itemVars}>
           <Magnetic>
             <a 
               href={`mailto:${PROFILE.contact.email}`} 
@@ -74,10 +84,10 @@ const Contact = () => {
               Get In Touch
             </a>
           </Magnetic>
-        </motion.div>
+        </m.div>
 
         {/* Email button with copy to clipboard functionality */}
-        <motion.div 
+        <m.div 
           variants={itemVars}
           onClick={handleCopy}
           className="copy-email"
@@ -93,12 +103,12 @@ const Contact = () => {
         >
           <span className="email-address">{PROFILE.contact.email}</span>
           <span className="copy-hint" aria-live="polite">{copied ? 'Copied' : 'Click to copy'}</span>
-        </motion.div>
+        </m.div>
 
         {/* Toast confirmation */}
         <AnimatePresence>
           {copied && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.9 }}
@@ -116,12 +126,12 @@ const Contact = () => {
               }}
             >
               Email Copied to Clipboard!
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
         
         {/* Socials & Recruiter links */}
-        <motion.div 
+        <m.div 
           variants={itemVars}
           className="social-row"
           style={{ 
@@ -147,15 +157,15 @@ const Contact = () => {
               Phone ↗
             </a>
           </Magnetic>
-        </motion.div>
+        </m.div>
         
-        <motion.div 
+        <m.div 
           variants={itemVars}
           style={{ marginTop: '4rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}
         >
           © {new Date().getFullYear()} Somesh Dayama. All rights reserved.
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </section>
   );
 };

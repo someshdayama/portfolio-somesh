@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import Magnetic from './ui/Magnetic';
+
+const navLinks = [
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Contact', href: '#contact' },
+];
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -20,15 +26,9 @@ const Navbar = () => {
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
     <>
-      <motion.nav 
+      <m.nav 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
@@ -91,25 +91,25 @@ const Navbar = () => {
             zIndex: 110
           }}
         >
-          <motion.span 
+          <m.span 
             animate={mobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
             style={{ width: '24px', height: '2px', backgroundColor: '#ffffff', display: 'block', transformOrigin: 'center' }} 
           />
-          <motion.span 
+          <m.span 
             animate={mobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
             style={{ width: '24px', height: '2px', backgroundColor: '#ffffff', display: 'block' }} 
           />
-          <motion.span 
+          <m.span 
             animate={mobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
             style={{ width: '24px', height: '2px', backgroundColor: '#ffffff', display: 'block', transformOrigin: 'center' }} 
           />
         </button>
-      </motion.nav>
+      </m.nav>
 
       {/* Mobile Drawer Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: '-100%' }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-100%' }}
@@ -148,7 +148,7 @@ const Navbar = () => {
                 {item.name}
               </a>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>
